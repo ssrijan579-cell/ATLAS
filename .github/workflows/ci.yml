@@ -21,14 +21,20 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Debug repository structure
+        run: |
+          echo "Current working directory:"
+          pwd
+
+          echo "Repository contents:"
+          ls -la
+
+          echo "Source files:"
+          find src -maxdepth 3 -type f
+
       - name: Check Python syntax
         run: python -m compileall -q src scripts
 
       - name: Verify project structure
         run: |
-          test -d src/atlas
-          test -d data
-          test -d notebooks
-          test -d tests
-          test -f README.md
-          echo "ATLAS project structure verified!"
+          python -c "from pathlib import Path; p = Path('src/atlas'); print('Checking:', p.resolve()); print('Exists:', p.is_dir()); assert p.is_dir(), 'src/atlas directory missing from runner'; assert Path('data').is_dir(); assert Path('notebooks').is_dir(); assert Path('tests').is_dir(); assert Path('README.md').is_file(); print('ATLAS project structure verified!')"
