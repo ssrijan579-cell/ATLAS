@@ -1,0 +1,20 @@
+model:
+  name: "distilbert/distilbert-base-cased"
+
+tokenization:
+  padding: "dynamic"
+  add_special_tokens: true
+  truncation: true
+
+tasks:
+  ag_news:
+    max_length: 160
+    task_type: "classification"
+
+  wnut_17:
+    max_length: 128
+    task_type: "token_classification"
+
+  stsb:
+    max_length: 96
+    task_type: "regression"
